@@ -1,327 +1,189 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>Haroon Jemal's Resume</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
-
-
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haroon Jemal | Security and IT support</title>
+<meta name="description" content="Haroon Jemal, Networking and IT Security graduate with internship experience in security operations and IT support.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--soft:#555;--line:#e5e5e5;--accent:#000;--tint:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--card:#000;--ink:#fff;--soft:#a8a8a8;--line:#262626;--accent:#fff;--tint:#161616}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 Manrope,system-ui,sans-serif}
+.wrap{max-width:64rem;margin:auto;padding-left:1.5rem;padding-right:1.5rem}
+a{color:var(--accent);text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;padding-top:1rem;padding-bottom:1rem;font-size:.92rem;font-weight:600}
+nav a{color:var(--soft);text-decoration:none}nav a:hover{color:var(--accent)}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.2;margin:0}
+h1{font-size:clamp(2.8rem,9vw,5.5rem);font-weight:800;letter-spacing:-.045em;line-height:1}
+h2{font-size:1.5rem}h3{font-size:1.1rem}
+header .wrap{padding-top:6rem;padding-bottom:5rem}
+.lead{font-size:clamp(1.15rem,2.5vw,1.4rem);color:var(--soft);max-width:37rem;margin:1.5rem 0 2rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.actions a{padding:.7rem 1.4rem;border:1px solid var(--line);border-radius:999px;font-weight:600;text-decoration:none;background:var(--card)}
+.actions a:hover{border-color:var(--accent)}
+.actions a:first-child{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+section{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:2rem;border-top:1px solid var(--line);padding:4.5rem 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem}
+article+article{margin-top:1rem}
+#experience article{border-top:3px solid var(--accent)}
+.when{color:var(--soft);margin:.25rem 0 1rem;font-size:.92rem}
+ul{padding-left:1.1rem;margin:.6rem 0 0}li{margin-bottom:.4rem}li::marker{color:var(--accent)}
+details{border-top:1px solid var(--line);padding:.85rem 0}
+details:last-child{padding-bottom:0}
+summary{cursor:pointer;font-weight:600}
+dl{margin:0}dt{font-weight:600;margin-bottom:.6rem}
+dd{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.75rem}
+dd span{background:var(--tint);border-radius:8px;padding:.3rem .75rem;font-size:.9rem}
+footer{border-top:1px solid var(--line);padding-top:4rem;padding-bottom:5rem}
+@media(max-width:700px){section{grid-template-columns:minmax(0,1fr);gap:1.25rem;padding:3rem 0}header .wrap{padding-top:3.5rem;padding-bottom:3rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+header{background:#000;color:#fff}
+header .lead{color:#bbb}
+header .actions a{background:transparent;color:#fff;border-color:#444}
+header .actions a:hover{border-color:#fff}
+header .actions a:first-child{background:#fff;color:#000;border-color:#fff}
+header a:focus-visible{outline-color:#fff}
+.actions a{border-radius:4px}
+article,#experience article{border:0;border-top:1px solid var(--line);border-radius:0;padding:1.75rem 0}
+article:first-child,#experience article:first-child{border-top:0;padding-top:0}
+article+article{margin-top:0}
+dd span{border-radius:3px}
+h2{font-weight:600}
+#projects{grid-template-columns:minmax(0,1fr)}
+#projects>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+#projects article,#projects article:first-child{border:1px solid var(--line);border-radius:4px;padding:1.5rem}
+#projects article:hover{border-color:var(--ink)}
+#projects p{color:var(--soft)}
+#skills dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+@media(max-width:700px){#projects>div,#skills dl{grid-template-columns:minmax(0,1fr)}}
+header{position:relative;overflow:hidden;--x:75%;--y:30%}
+header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#444 1px,transparent 1px),linear-gradient(90deg,#444 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle 20rem at var(--x) var(--y),#000,transparent);mask-image:radial-gradient(circle 20rem at var(--x) var(--y),#000,transparent)}
+header .wrap{position:relative;padding-top:8rem;padding-bottom:7rem}
+h1{font-size:clamp(3.2rem,12vw,8rem)}
+h1,header .lead,header .actions{animation:rise .8s ease both}
+header .lead{animation-delay:.15s}header .actions{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.ticker{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);padding:1rem 0}
+.ticker div{display:inline-block;animation:slide 30s linear infinite}
+.ticker:hover div{animation-play-state:paused}
+.ticker span{display:inline-block;padding:0 2rem;font-weight:800;font-size:1.2rem}
+@keyframes slide{to{transform:translateX(-50%)}}
+h2{font-size:2rem;font-weight:800}
+#projects article{transition:transform .2s,background .2s,color .2s}
+#projects article:hover{transform:translateY(-6px);background:var(--ink);color:var(--bg)}
+#projects article:hover p,#projects article:hover a{color:var(--bg)}
+dd span:hover{background:var(--ink);color:var(--bg)}
+footer h2{font-size:clamp(2.5rem,8vw,5rem);margin-bottom:1rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
-
-  <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
-
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="d-flex flex-column">
-
-      <div class="profile">
-        <img src="assets/img/portfolio/me.jpg" alt="" class="img-fluid rounded-circle">
-        <h1 class="text-light"><a href="index.html">Haroon Jemal</a></h1>
-        <div class="social-links mt-3 text-center">
-          <a href="discordapp.com/users/647993355749425153" class="discord"><i class="bi bi-discord"></i></a>
-          <a href="https://www.linkedin.com/in/haroon-jemal-6b266925b/" class="linkedin"><i class="bi bi-linkedin"></i></a>
-          <a href="
-          https://www.instagram.com/hjemal38?igsh=M3cxY3JtNmExcml6&utm_source=qr" class="instagram"><i class="bi bi-instagram"></i></a>
-          <a href="https://github.com/HaroonJ38" class="gitHub"><i class="bi bi-github"></i></a>
-        </div>
-      </div>
-
-      <nav id="navbar" class="nav-menu navbar">
-        <ul>
-          <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
-          <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
-          <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
-          <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li>
-        </ul>
-      </nav><!-- .nav-menu -->
-    </div>
-  </header><!-- End Header -->
-
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
-    <div class="hero-container" data-aos="fade-in">
-      <h1>Haroon Jemal</h1>
-      <p>I'm a <span class="typed" data-typed-items="Developer,Programmer"></span></p>
-    </div>
-  </section><!-- End Hero -->
-
-  <main id="main">
-
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>About</h2>
-          <p>Welcome to my professional portfolio! I am Haroon Jemal, a dedicated and highly skilled Web Developer with a passion for creating innovative and efficient solutions. I am currently pursuing a Bachelor of Information Technology (Hons) in Networking and Information Technology Security at Ontario Tech University. My commitment to excellence is demonstrated through my academic achievements and hands-on experience in various projects.</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-4" data-aos="fade-right">
-            <img src="assets/img/portfolio/me.jpg" class="img-fluid" alt="">
-          </div>
-          <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-            <h3>Student at Ontario Tech University Pursuing a IT &amp; Network Security degree</h3>
-            <p class="fst-italic">
-              With a diverse skill set spanning programming languages, networking protocols, cloud services, and design, I bring a holistic approach to problem-solving in the IT field. Here’s a bit more about me:
-            </p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Birthday:</strong> <span>11 October 2002</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+1 (647) 571 3888</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Toronto, Ontario, Canada</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Age:</strong> <span>21</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>HBIT (Expected in 2025)</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>haroon.jemal@ontariotechu.net</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>Available</span></li>
-                </ul>
-              </div>
-            </div>
-            <p>
-              By combining my technical expertise with a commitment to continuous learning, I am actively seeking an internship opportunity where I can apply my skills, gain practical experience, and contribute to innovative projects. Feel free to explore my portfolio and get in touch with me for any collaborations or inquiries.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section><!-- End About Section -->
-
-    <!-- ======= Skills Section ======= -->
-    <section id="skills" class="skills section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Skills</h2>
-        </div>
-
-        <div class="row skills-content">
-
-          <div class="col-lg-6" data-aos="fade-up">
-
-            <div class="progress">
-              <span class="skill">Python <i class="val">100%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">HTML <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">JavaScript <i class="val">85%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-
-            <div class="progress">
-              <span class="skill">SQL <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">CSS <i class="val">75%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Networking protocols <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Skills Section -->
-
-    <!-- ======= Resume Section ======= -->
-    <section id="resume" class="resume">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Resume</h2>
-          <p>Explore my resume to learn more about my technical skills, educational background, certifications, and relevant project experience.</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-up">
-            <h3 class="resume-title">Sumary</h3>
-            <div class="resume-item pb-0">
-              <h4>Haroon Jemal</h4>
-              <p><em>I possess a comprehensive skill set that includes programming languages, networking protocols, cloud services, and design tools, allowing me to approach IT challenges from multiple angles.</em></p>
-              <ul>
-                <li>Toronto, Ontario, Canada</li>
-                <li>(647) 571-3888</li>
-                <li>haroon.jemal@ontariotechu.net</li>
-              </ul>
-            </div>
-
-            <h3 class="resume-title">Education</h3>
-            <div class="resume-item">
-              <h4>Bachelor of Information Technology (Honours)</h4>
-              <h5>2021 - Present (Expected 2025)</h5>
-              <p><em>Ontario Tech University (Formaly known as University of Ontario Insititue of Technology), Oshawa, ON</em></p>
-              <p>As a third-year undergraduate IT student, I'm enthusiastic about expanding my expertise and gaining practical experience in the field. My skills encompass programming languages like C#, C++, JavaScript, Python, and familiarity with web development basics. Additionally, I have hands-on experience with various networking protocols, operating systems, cloud services like AWS, and essential software tools.</p>
-              <p>As an engaged member of Netsoc, the Networking and IT Security Student's Association, I actively participate in hackathons and attend industry events.</p>
-            </div>
-          </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Relevant Experience</h3>
-            <div class="resume-item">
-              <h4>CCNP Case Study</h4>
-              <h5>2022 November - 2022 December</h5>
-              <p><em>Ontario Tech University,  Oshawa, ON </em></p>
-              <ul>
-                <li>Designed and troubleshooted a scenario-based enterprise network using networking gear such as layer 2 and 3 switches and routers</li>
-                <li>Efficiently assigned IPV4 and IPV6 addresses and subnets to interfaces and devices</li>
-                <li>Applied routing protocols such as EIGRP, OSPF and eBGP to the network</li>
-                <li>Troubleshooted errors occurring within those protocols to ensure optimal network connectivity, improving problem solving skills within a networking environment</li>
-                <li>Implemented many security features to ensure the protection of the network</li>
-                <li>Improved collaboration and responsibility skills by working closely with my peers to set up various protocols and consistently met project deadlines by updating my progress on our shared online drive using google drive</li>
-              </ul>
-            </div>
-            <div class="resume-item">
-              <h4>Job Listings Website</h4>
-              <h5>2022 October - 2022 December</h5>
-              <p><em>Ontario Tech University,  Oshawa, ON</em></p>
-              <ul>
-                <li>Developed a comprehensive job search and listing platform utilizing HTML, CSS, JavaScript, MongoDB, and Azure web services</li>
-                <li>Utilized MongoDB for maintaining and managing the online database, ensuring data integrity, security, and scalability</li>
-                <li>Implemented secure third-party authentication for user registration and login, ensuring data protection and privacy for users</li>
-                <li>Developed a user-friendly interface for employers to easily input and manage job listings, and for users to search, view and apply for listed jobs</li>
-                <li>Deployed and maintained the website using Azure web services, ensuring high availability and scalability</li>
-                <li>Utilized GitHub for collaborative development and team management in a group of 4, improving communication skills in a programming environment</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section><!-- End Resume Section -->
-
-    <!-- ======= Portfolio Section ======= -->
-    <section id="portfolio" class="portfolio section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Portfolio</h2>
-          <p>This is my portfolio, here are some projects I created while in school and others in my spare time </p>
-        </div>
-
-        <div class="row" data-aos="fade-up">
-          <div class="col-lg-12 d-flex justify-content-center">
-            <ul id="portfolio-flters">
-              <li data-filter="*" class="filter-active">All</li>
-              <li data-filter=".filter-app">App</li>
-              <li data-filter=".filter-web">Web</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/medicalstore.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <h4>Medical Store</h4>
-                <a href="assets/img/portfolio/medicalstore.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Medical Store: Developed a comprehensive Medical Store platform utilizing HTML, CSS, JavaScript, MongoDB, and Azure web services"><i class="bx bx-plus"></i></a>
-                <a href="https://github.com/HaroonJ38/MedicareFinal"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/JobPosting.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <h4>Job Posting Site</h4>
-                <a href="assets/img/portfolio/JobPosting.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Job Posting: Developed a comprehensive job search and listing platform utilizing HTML, CSS, JavaScript, MongoDB, and Azure web services"><i class="bx bx-plus"></i></a>
-                <a href="https://github.com/SadraKe1/Project"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-
-
-        </div>
-
-      </div>
-    </section><!-- End Portfolio Section -->
-
-  </main><!-- End #main -->
-
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <div class="copyright">
-        &copy; Copyright <strong><span>Haroon Jemal</span></strong>
-      </div>
-      <div class="credits">
-        Designed by Haroon Jemal
-      </div>
-    </div>
-  </footer><!-- End  Footer -->
-
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-
+<div class="bar"><nav class="wrap" aria-label="Main">
+<a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+</nav></div>
+<header><div class="wrap">
+<h1>Haroon Jemal</h1>
+<p class="lead">I investigate security alerts, contain incidents and help people get back to work. Networking and IT Security graduate.</p>
+<div class="actions"><a href="mailto:haroonjemalwork@gmail.com">Email me</a><a href="https://www.linkedin.com/in/haroon-jemal/">LinkedIn</a><a href="https://github.com/HaroonJ38">GitHub</a><a href="Haroon_Jemal_Resume.pdf" download>Download resume</a></div>
+</div></header>
+<div class="ticker" aria-hidden="true"><div><span>Azure Sentinel</span><span>KQL</span><span>Microsoft Defender</span><span>Entra ID</span><span>Intune</span><span>SCCM</span><span>PowerShell</span><span>Nessus</span><span>Active Directory</span><span>Azure Sentinel</span><span>KQL</span><span>Microsoft Defender</span><span>Entra ID</span><span>Intune</span><span>SCCM</span><span>PowerShell</span><span>Nessus</span><span>Active Directory</span></div></div>
+<main class="wrap">
+<section id="experience">
+<h2>Experience</h2>
+<div>
+<article>
+<h3>Cyber Security Intern, Region of Durham</h3>
+<p class="when">July to December 2025, Whitby</p>
+<details open><summary>Detection and response</summary><ul>
+<li>Monitored alerts in Azure Sentinel and Microsoft Defender, writing KQL queries that cut average investigation time by 25%.</li>
+<li>Contained phishing and endpoint incidents by isolating devices, blocking malicious IP addresses and quarantining email.</li>
+<li>Analyzed Entra ID and Conditional Access logs for indicators of compromise.</li>
+</ul></details>
+<details><summary>Risk and data protection</summary><ul>
+<li>Tracked vulnerability remediation with Nessus and Tenable.</li>
+<li>Supported Microsoft 365 DLP policies and ISO/IEC 27001 audit readiness.</li>
+<li>Conducted business impact analysis of security threats.</li>
+<li>Managed web filtering allowlists and blocklists.</li>
+</ul></details>
+<details><summary>Awareness and procedures</summary><ul>
+<li>Gave security awareness guidance on threats and how to mitigate them.</li>
+<li>Rewrote cybersecurity SOPs to improve accuracy and usability.</li>
+</ul></details>
+</article>
+<article>
+<h3>IT Support Intern, Region of Durham</h3>
+<p class="when">January to December 2025, Whitby</p>
+<ul>
+<li>Provided Level 1 support, resolving 200+ tickets while meeting SLA targets.</li>
+<li>Deployed 300+ workstations and laptops using PXE, SCCM and PowerShell.</li>
+<li>Worked with pilot users on the organization-wide Windows 11 rollout.</li>
+<li>Maintained an inventory of 4,000+ devices and wrote or updated 30+ knowledge base articles.</li>
+</ul>
+</article>
+</div>
+</section>
+<section id="skills">
+<h2>Skills</h2>
+<dl>
+<dt>Security</dt><dd><span>Azure Sentinel (KQL)</span><span>Microsoft Defender</span><span>Microsoft 365 DLP</span><span>Incident response</span><span>Conditional Access</span><span>Nessus</span><span>Tenable</span></dd>
+<dt>Endpoint and identity</dt><dd><span>Windows 10/11</span><span>macOS</span><span>Microsoft 365</span><span>Active Directory</span><span>Entra ID</span><span>Intune</span><span>SCCM</span><span>PowerShell</span></dd>
+<dt>Networking</dt><dd><span>TCP/IP</span><span>DNS</span><span>DHCP</span><span>LAN/WAN</span><span>VPN</span></dd>
+<dt>Programming and web</dt><dd><span>Python</span><span>JavaScript</span><span>SQL</span><span>HTML</span><span>CSS</span><span>C#</span><span>C++</span></dd>
+<dt>Support tools</dt><dd><span>ServiceNow</span><span>TDX</span></dd>
+</dl>
+</section>
+<section id="projects">
+<h2>Projects</h2>
+<div>
+<article>
+<h3>Enterprise network case study (CCNP)</h3>
+<p>Designed and troubleshot a scenario-based network with IPv4 and IPv6 addressing, EIGRP, OSPF, eBGP and security controls.</p>
+</article>
+<article>
+<h3>Job listings platform</h3>
+<p>Built with a team of four using HTML, CSS, JavaScript, MongoDB and Azure, with third-party sign-in for users.</p>
+<a href="https://github.com/SadraKe1/Project">View the job platform code</a>
+</article>
+<article>
+<h3>Medical store website</h3>
+<p>A web store built with HTML, CSS, JavaScript, MongoDB and Azure web services.</p>
+<a href="https://github.com/HaroonJ38/MedicareFinal">View the medical store code</a>
+</article>
+</div>
+</section>
+<section id="education">
+<h2>Education</h2>
+<div>
+<h3>Bachelor of Information Technology, Networking and IT Security</h3>
+<p class="when">Ontario Tech University, 2021 to 2026</p>
+<p>President’s Honours List (2021), Dean’s Honours List (2024), Lenovo (Canada) Inc. Access Award.</p>
+<p>Member of NetSoc. Participated in four hackathons and attended technical workshops and industry talks.</p>
+</div>
+</section>
+<section id="certifications">
+<h2>Certifications</h2>
+<ul>
+<li>Google Cybersecurity</li>
+<li>CCNA: Introduction to Networks</li>
+<li>AWS Academy Cloud Foundations</li>
+<li>CompTIA Security+ (in progress)</li>
+</ul>
+</section>
+</main>
+<footer class="wrap" id="contact">
+<h2>Let’s talk.</h2>
+<p>I’m looking for security and IT support roles. <a href="mailto:haroonjemalwork@gmail.com">haroonjemalwork@gmail.com</a></p>
+<p class="when">Ajax, Ontario</p>
+</footer>
+<script>
+const hero=document.querySelector('header');
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--x',e.clientX-r.left+'px');hero.style.setProperty('--y',e.clientY-r.top+'px')});
+</script>
 </body>
-
 </html>
+ 
