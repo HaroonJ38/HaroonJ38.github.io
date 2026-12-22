@@ -127,14 +127,14 @@ article.role,#experience article.role:first-child{background:#000;color:#fff;bor
 .walker button{all:unset;cursor:pointer;display:block;width:100%}
 .walker svg{display:block;width:100%;}
 .track.stop svg{animation-play-state:paused}
-
+ 
 @keyframes walk{0%{left:0}49%{left:calc(100% - 6rem)}50%{left:calc(100% - 6rem)}99%{left:0}100%{left:0}}
 @keyframes face{0%{transform:scaleX(1)}49.5%{transform:scaleX(-1)}99.5%{transform:scaleX(1)}}
 @keyframes step{50%{transform:translateY(-2px)}}
 .walker button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .bubble2{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;padding:.3rem .9rem;border-radius:12px;margin-bottom:.4rem;white-space:nowrap;animation:bob2 2s ease-in-out infinite}
 @keyframes bob2{50%{margin-bottom:.7rem}}
-
+ 
 .hint{margin:0}
 .js #projects:not(.opened){min-height:13rem;padding:0}
 .js #projects:not(.opened) h2{display:none}
@@ -238,6 +238,55 @@ nav{align-items:center}
 @media(max-width:700px){.homepaw.home{position:static;margin-top:1.5rem}}
 @media(prefers-reduced-motion:reduce){.runner .typed,.runner .mouse{animation:none!important}}
 footer.wrap{padding-left:0;padding-right:0;max-width:61rem;width:calc(100% - 3rem)}
+.js #education>div,.js #certifications>ul{opacity:1;transform:none;transition:none}
+#certifications li:nth-child(4){--n:3}
+#certifications ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:1rem}
+#certifications li{margin:0;border:2px solid var(--ink);border-radius:4px;padding:.6rem 1.1rem;font-weight:600}
+#certifications li::before{content:"✓";margin-right:.6rem;font-weight:800}
+#certifications li:last-child{border-style:dashed}
+#certifications li:last-child::before{content:"…"}
+@keyframes stamp{0%{opacity:0;transform:scale(2.4) rotate(-10deg)}60%{opacity:1;transform:scale(.94) rotate(2deg)}100%{opacity:1;transform:none}}
+.eduintro,.stamp{display:none}
+.js .eduintro,.js .stamp{display:block}
+.stamp{position:absolute;left:0;top:0;width:60px;height:80px;opacity:0;pointer-events:none;z-index:3;transition:left .5s ease,top .5s ease,opacity .3s}
+.js #certifications>.stamp{transform:none;transition:left .5s ease,top .5s ease,opacity .3s}
+.stamp.show{opacity:1}
+.stamp svg{display:block;transition:transform .14s}
+.stamp.slam svg{transform:translateY(14px)}
+.js #certifications li:not(.on){opacity:0}
+.js #certifications li.on{animation:stamp .6s cubic-bezier(.2,.8,.3,1.2) both}
+.js #education{padding-top:12rem}
+.eduintro{position:absolute;left:50%;top:1.2rem;width:7.5rem;margin:0;pointer-events:none;z-index:3;transform:translateX(-50%)}
+.js #education>.eduintro{opacity:0;transition:none;transform:translateX(-50%)}
+.js #education.seen>.eduintro{animation:gpop .7s cubic-bezier(.2,.8,.3,1.3) 1s both}
+@keyframes gpop{0%{opacity:0;transform:translateX(-50%) scale(.4)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
+.scr{transform-box:fill-box;transform-origin:center}
+.js #education.seen:not(.opened) .scr{animation:pulse 1.2s ease-in-out infinite}
+@keyframes opn{50%{transform:scaleX(1.3)}}
+.diploma{position:relative}
+.js #education>.diploma{opacity:1;transform:none;transition:none}
+.js .eb{clip-path:inset(0 0 100% 0)}
+.js #education.opened .eb{animation:unroll 2.2s cubic-bezier(.45,.05,.3,1) .2s both}
+@keyframes unroll{to{clip-path:inset(0)}}
+.roller{position:absolute;left:-.8rem;right:-.8rem;top:0;height:.8rem;border-radius:.4rem;background:var(--ink);opacity:0;pointer-events:none}
+.js #education.opened .roller{animation:rollr 2.2s cubic-bezier(.45,.05,.3,1) .2s both}
+@keyframes rollr{0%{top:-1.8rem;opacity:1}98%{top:100%;opacity:1}100%{top:100%;opacity:0}}
+.js #certifications>.stamp{opacity:0}
+.js #certifications>.stamp.show{opacity:1}
+@media(prefers-reduced-motion:reduce){.js .stamp,.roller{display:none}.js .eb{clip-path:none}.js #education>.eduintro{display:none}.js #education{padding-top:4.5rem}.js #certifications li:not(.on){opacity:1}}
+@keyframes pulse{50%{transform:scaleX(1.18)}}
+.degree{all:unset;position:absolute;left:18%;width:64%;top:64%;height:20%;cursor:pointer;pointer-events:auto;border-radius:.5rem}
+.degree:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.js #education:not(.seen) .degree{pointer-events:none}
+.dbub{position:absolute;left:104%;top:58%;white-space:nowrap;background:var(--ink);color:var(--bg);font-weight:800;font-size:.85rem;padding:.3rem .8rem;border-radius:12px;animation:bob2 2s ease-in-out infinite}
+.dbub::before{content:"";position:absolute;right:100%;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:var(--ink)}
+.js #education.opened .dbub{display:none}
+.js #education.opened>.eduintro{animation:gfade 1s ease .3s both;pointer-events:none}
+.js #education.opened .degree{pointer-events:none}
+@keyframes gfade{from{opacity:1;transform:translateX(-50%) scale(1)}to{opacity:0;transform:translateX(-50%) scale(.9)}}
+.js #education{transition:padding-top 1s ease .3s}
+.js #education.opened{padding-top:4.5rem}
+@media(prefers-reduced-motion:reduce){.js #education{transition:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -329,8 +378,9 @@ footer.wrap{padding-left:0;padding-right:0;max-width:61rem;width:calc(100% - 3re
 <svg class="sleeper" id="sleeper" viewBox="0 0 100 50" aria-hidden="true"><ellipse class="i" cx="48" cy="34" rx="38" ry="14"/><circle class="i" cx="82" cy="34" r="11"/><polygon class="i" points="74,28 74,15 83,25"/><polygon class="i" points="84,24 92,15 91,30"/><path class="s" d="M10 38c-8 6 4 12 14 8" fill="none" stroke-width="5" stroke-linecap="round"/><path class="s" d="M82 35q3 2 6 0" fill="none" stroke="var(--bg)" stroke-width="1.5"/><text class="z" x="86" y="14">z</text><text class="z z2" x="92" y="8">z</text></svg>
 </section>
 <section id="education">
+<figure class="eduintro"><svg viewBox="0 0 100 130" aria-hidden="true"><path class="i" d="M16 128 27 74Q50 62 73 74L84 128Z"/><path d="M41 70 50 90 59 70" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 118 80 118" stroke="var(--bg)" stroke-width="1.5" opacity=".6"/><polygon class="i" points="31,32 28,10 44,24"/><polygon class="i" points="69,32 72,10 56,24"/><circle class="i" cx="50" cy="46" r="22"/><circle class="b" cx="42" cy="48" r="5"/><circle class="b" cx="58" cy="48" r="5"/><circle class="i" cx="42" cy="49" r="2.4"/><circle class="i" cx="58" cy="49" r="2.4"/><path class="b" d="M46 57h8l-4 4z"/><path d="M38 29v8c0 5 24 5 24 0v-8z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><polygon points="18,25 50,13 82,25 50,37" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M82 25v14" stroke="var(--ink)" stroke-width="2.5"/><circle cx="82" cy="42" r="3" fill="var(--ink)"/><g class="scr"><rect x="28" y="92" width="44" height="14" rx="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><rect x="46" y="92" width="8" height="14" fill="var(--ink)"/></g><ellipse class="i" cx="28" cy="99" rx="7" ry="6" stroke="var(--bg)" stroke-width="2"/><ellipse class="i" cx="72" cy="99" rx="7" ry="6" stroke="var(--bg)" stroke-width="2"/></svg><button type="button" class="degree" aria-label="Open the degree to read my education"></button><div class="dbub" aria-hidden="true">click my degree</div></figure>
 <h2>Education</h2>
-<div>
+<div class="diploma"><div class="eb">
 <h3>Bachelor of Information Technology, Networking and IT Security</h3>
 <p class="when">Ontario Tech University, 2021 to 2026</p>
 <p><b>Honours and awards</b></p>
@@ -345,9 +395,10 @@ footer.wrap{padding-left:0;padding-right:0;max-width:61rem;width:calc(100% - 3re
 <li><b>Hackathons:</b> timed team events where participants build or solve technical challenges. Took part in four.</li>
 <li><b>Workshops and industry talks:</b> hands-on technical sessions and talks with CISOs and senior security leaders.</li>
 </ul>
-</div>
+</div><span class="roller" aria-hidden="true"></span></div>
 </section>
 <section id="certifications">
+<div class="stamp" aria-hidden="true"><svg viewBox="0 0 60 80" width="60" height="80"><g class="i"><ellipse cx="30" cy="16" rx="13" ry="10"/><ellipse cx="14" cy="9" rx="4.5" ry="6"/><ellipse cx="25" cy="3" rx="4.5" ry="6"/><ellipse cx="36" cy="3" rx="4.5" ry="6"/><ellipse cx="46" cy="9" rx="4.5" ry="6"/><rect x="24" y="24" width="12" height="22"/><rect x="10" y="44" width="40" height="8" rx="3"/><rect x="6" y="52" width="48" height="12" rx="3"/></g></svg></div>
 <h2>Certifications</h2>
 <ul>
 <li>Google Cybersecurity</li>
@@ -414,5 +465,23 @@ if(!io||!src){if(!low)s.classList.add('seen');return}
 if(id==='education'){io.observe(s);return}var host=low?s.previousElementSibling:s,r=document.createElement('div');r.className='runner'+(low?' low':'')+(i%2?' rev':'');var sv=src.cloneNode(true);sv.setAttribute('aria-hidden','true');r.appendChild(sv);host.appendChild(r);s._r=r;r._a=['tail','typing','hop','mouse','bow'][ai++%5];io.observe(s)});
 })();
 </script>
+<script>
+(function(){
+var sec=document.getElementById('certifications'),st=sec.querySelector('.stamp'),lis=[].slice.call(sec.querySelectorAll('li'));
+function place(li,up){var a=sec.getBoundingClientRect(),b=li.getBoundingClientRect();st.style.left=(b.left-a.left+b.width/2-30)+'px';st.style.top=(b.top-a.top+b.height/2-64-(up||0))+'px'}
+var edu=document.getElementById('education'),dg=edu.querySelector('.degree');dg.addEventListener('click',function(){edu.classList.add('opened')});
+window.stampSeq=function(instant){if(instant){lis.forEach(function(l){l.classList.add('on')});return}
+place(lis[0],50);st.classList.add('show');
+lis.forEach(function(li,i){var t=600+i*1000;
+setTimeout(function(){place(li)},t);
+setTimeout(function(){st.classList.add('slam')},t+550);
+setTimeout(function(){li.classList.add('on')},t+680);
+setTimeout(function(){st.classList.remove('slam')},t+850)});
+setTimeout(function(){st.classList.remove('show')},600+lis.length*1000+500)};
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still||!('IntersectionObserver' in window))window.stampSeq(true);else{var th=sec.offsetHeight>innerHeight*.95?.6:.98;var o2=new IntersectionObserver(function(e){if(e[0].isIntersecting){o2.disconnect();setTimeout(window.stampSeq,500)}},{threshold:th});o2.observe(sec)}
+})();
+</script>
 </body>
 </html>
+ 
