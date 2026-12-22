@@ -55,12 +55,12 @@ article+article{margin-top:0}
 dd span{border-radius:3px}
 h2{font-weight:600}
 #projects{grid-template-columns:minmax(0,1fr)}
-#projects>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+#projects .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 #projects article,#projects article:first-child{border:1px solid var(--line);border-radius:4px;padding:1.5rem}
 #projects article:hover{border-color:var(--ink)}
 #projects p{color:var(--soft)}
-#skills dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
-@media(max-width:700px){#projects>div,#skills dl{grid-template-columns:minmax(0,1fr)}}
+#skills dl{display:block}
+@media(max-width:700px){#projects .cards,#skills dl{grid-template-columns:minmax(0,1fr)}}
 header{position:relative;overflow:hidden;--x:75%;--y:30%}
 header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#444 1px,transparent 1px),linear-gradient(90deg,#444 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle 20rem at var(--x) var(--y),#000,transparent);mask-image:radial-gradient(circle 20rem at var(--x) var(--y),#000,transparent)}
 header .wrap{position:relative;padding-top:8rem;padding-bottom:7rem}
@@ -80,55 +80,224 @@ h2{font-size:2rem;font-weight:800}
 dd span:hover{background:var(--ink);color:var(--bg)}
 footer h2{font-size:clamp(2.5rem,8vw,5rem);margin-bottom:1rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#experience{display:block;border-top:0;padding-top:5rem}
+#experience h2{font-size:clamp(2.5rem,7vw,4.5rem);letter-spacing:-.04em;margin-bottom:2rem}
+.roles{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+article.role,#experience article.role:first-child{background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:2.25rem;position:relative;overflow:hidden}
+.role::after{content:"";position:absolute;right:-3rem;top:-3rem;width:10rem;height:10rem;border:1px solid var(--soft);border-radius:50%;opacity:.5}
+.role .top{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;margin-bottom:1.25rem;position:relative}
+.role h3{font-size:1.7rem;font-weight:800;letter-spacing:-.03em}
+.role .org{margin:.25rem 0 0;opacity:.7}
+.role .date{margin:0;white-space:nowrap;border:1px solid currentColor;border-radius:999px;padding:.25rem .9rem;font-size:.85rem;font-weight:600}
+.role ul{list-style:none;padding:0;position:relative}
+.role li{padding-left:1.4rem;position:relative;margin-bottom:.75rem}
+.role li::before{content:"";position:absolute;left:0;top:.7em;width:.7rem;height:2px;background:currentColor}
+.role b{font-weight:800;border-bottom:2px solid currentColor}
+@media(max-width:800px){.roles{grid-template-columns:minmax(0,1fr)}.role .top{flex-direction:column}}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2rem;align-items:center}
+header h1{font-size:clamp(3rem,8vw,6rem)}
+.cat{margin:0;position:relative;padding-top:4.5rem}
+.cat svg{width:100%;height:auto;display:block}
+.bubble{position:absolute;top:0;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;background:#fff;color:#000;font-weight:600;font-size:.9rem;padding:.6rem 1rem;border-radius:14px;animation:bob 2.4s ease-in-out infinite}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#fff}
+@keyframes bob{50%{transform:translate(-50%,-6px)}}
+.tail{transform-origin:262px 205px;animation:wag 2.2s ease-in-out infinite}
+@keyframes wag{50%{transform:rotate(-14deg)}}
+.eyes{transform-origin:160px 80px;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.cur{animation:cur 1s steps(2) infinite}@keyframes cur{50%{opacity:0}}
+article.role,#experience article.role:first-child{background:#000;color:#fff;border:1px solid #3a3a3a}
+.role .org{opacity:.75}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.cat{max-width:20rem}}
+.i{fill:var(--ink)}.b{fill:var(--bg)}.s{stroke:var(--ink)}
+#skills,#projects{position:relative}
+#skills h2,#skills dl{position:relative;z-index:1}
+.yarn{position:absolute;inset:0;pointer-events:none;color:var(--ink)}
+.thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.play{position:absolute;left:1rem;top:9rem;width:9rem}
+.sit{position:absolute;right:.75rem;bottom:1rem;width:5rem;transition:opacity .6s}
+.js .sit{opacity:0}
+.paw{animation:bat 1.1s ease-in-out infinite;transform-origin:88px 58px}
+.ball{animation:roll 1.1s ease-in-out infinite;transform-origin:109px 64px}
+@keyframes bat{50%{transform:rotate(-14deg)}}@keyframes roll{50%{transform:rotate(25deg) translateX(3px)}}
+.track{height:0}
+.walker{position:absolute;top:62%;transform:translateY(-50%);z-index:2;left:calc(50% - 3rem);width:6rem}
+.track.stop .walker{animation-play-state:paused}
+.walker button{all:unset;cursor:pointer;display:block;width:100%}
+.walker svg{display:block;width:100%;}
+.track.stop svg{animation-play-state:paused}
+
+@keyframes walk{0%{left:0}49%{left:calc(100% - 6rem)}50%{left:calc(100% - 6rem)}99%{left:0}100%{left:0}}
+@keyframes face{0%{transform:scaleX(1)}49.5%{transform:scaleX(-1)}99.5%{transform:scaleX(1)}}
+@keyframes step{50%{transform:translateY(-2px)}}
+.walker button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.bubble2{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;padding:.3rem .9rem;border-radius:12px;margin-bottom:.4rem;white-space:nowrap;animation:bob2 2s ease-in-out infinite}
+@keyframes bob2{50%{margin-bottom:.7rem}}
+
+.hint{margin:0}
+.js #projects:not(.opened){min-height:13rem;padding:0}
+.js #projects:not(.opened) h2{display:none}
+.panel{display:block}.js .panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s ease}
+.js .panel.open{grid-template-rows:1fr}
+.inner{min-height:0;overflow:hidden}.cards{padding-top:2rem}
+.sleeper{position:absolute;right:1rem;bottom:0;width:7rem;opacity:0;transition:opacity .8s .6s}
+.js .sleeper{display:block}.sleeper.show{opacity:1}
+.sleeper:not(.show){display:none}
+.no-js-sleeper{display:none}
+.z{fill:var(--ink);font:800 9px monospace;animation:zz 2.4s ease-in-out infinite}.z2{animation-delay:1.2s}
+@keyframes zz{0%{opacity:0;transform:translateY(4px)}50%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+#projects{padding-bottom:6rem}
+@media(max-width:700px){.play{left:auto;right:1rem;top:1rem;width:6rem}#skills{padding-bottom:8rem}}
+@media(prefers-reduced-motion:reduce){.walker{animation:none}.walker svg{animation:none}}
+.play{overflow:visible;transition:left .8s ease,top .8s ease,transform .8s ease}
+.play:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@keyframes fin{from{opacity:0;transform:translateY(12px)}}
+.thread path{transition:stroke-dashoffset 1.8s ease-in-out}
+.walker{transition:left 2.2s ease-in-out,top 1.6s ease,transform 1.6s ease}
+.walker.go{left:calc(100% - 7rem);top:100%;transform:translateY(-100%)}
+.walker.go .bubble2{display:none}
+.walker.go .legs path{animation:step .35s ease-in-out infinite}
+#skills{display:block;padding-top:3rem;overflow:hidden}
+.mouth{margin:0 auto;width:min(18rem,70%);position:relative;z-index:2}
+.mouth svg{display:block;width:100%}
+.jaw{transform-origin:100px 104px}
+.js .jaw{transform:scaleY(.08);transition:transform 1s cubic-bezier(.3,1.5,.5,1)}
+.js .played .jaw{transform:scaleY(1)}
+.js .mouth{transition:transform 1.2s ease}
+.js .played .mouth{transform:scale(1.07)}
+.reveal{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:2rem;margin-top:-3.8rem;padding-top:6.5rem;position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.js .jaw,.js .reveal,.js .mouth{transition:none}}
+@media(max-width:700px){.reveal{grid-template-columns:minmax(0,1fr);gap:1rem}}
+#skills{display:grid;grid-template-columns:minmax(0,1fr);padding:4.5rem 0;overflow:hidden}
+.mouth{grid-area:1/1;align-self:center;justify-self:center;margin:0;transform-origin:50% 75%;z-index:2}
+.reveal{grid-area:1/1;margin:0;padding:0;z-index:1}
+.js .reveal{opacity:0}
+.js .played .reveal{opacity:1;transition:opacity .15s 2.1s}
+.js .mouth{transition:transform 1.6s cubic-bezier(.65,0,.95,.5) .8s,opacity .8s ease 2.2s,visibility 0s linear 3s}
+.js .played .mouth{transform:scale(14);opacity:0;visibility:hidden}
+@media(prefers-reduced-motion:reduce){.js .played .reveal,.js .mouth{transition:none}}
+body{overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-size:44px 44px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)}
+body::after{background-image:linear-gradient(var(--soft) 1px,transparent 1px),linear-gradient(90deg,var(--soft) 1px,transparent 1px);opacity:.55;-webkit-mask-image:radial-gradient(circle 15rem at var(--mx,70%) var(--my,30%),#000,transparent);mask-image:radial-gradient(circle 15rem at var(--mx,70%) var(--my,30%),#000,transparent)}
+[data-cat]{position:relative}
+.runner{position:absolute;top:0;left:-5rem;width:3.4rem;pointer-events:none;z-index:3;transform:translateY(calc(-100% + .3rem))}
+.runner svg{display:block;width:100%}
+.runner.rev svg{transform:scaleX(-1)}
+.js [data-cat]>:not(.runner){opacity:0;transform:translateY(26px);transition:opacity .8s ease 1s,transform .8s ease 1s}
+.js [data-cat].seen>:not(.runner){opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.runner{display:none}.js [data-cat]>:not(.runner){opacity:1;transform:none;transition:none}}
+section,footer,#experience{border-top:2px solid var(--ink)}
+.runner{top:-2px}
+#experience{margin-top:2.5rem}
+.runner{opacity:0}
+.runner.low{top:auto;bottom:0;transform:translateY(.3rem)}
+.runner .legs path{animation:step .22s ease-in-out 12}
+.runner.go{opacity:1;animation:dashf 2.6s cubic-bezier(.45,0,.25,1) forwards}
+.runner.rev.go{animation-name:dashr}
+@keyframes dashf{from{left:-5rem}to{left:calc(100% - 4.5rem)}}
+@keyframes dashr{from{left:calc(100% + 1.5rem)}to{left:.5rem}}
+.walker{top:auto;bottom:0;transform:translateY(.3rem);width:3.4rem;left:calc(50% - 1.7rem)}
+.walker.go{top:auto;bottom:0;transform:translateY(.3rem);left:calc(100% - 5rem)}
+.bubble2{font-size:.85rem;padding:.25rem .75rem}
+.sleeper{width:5rem;transform:translateY(.3rem)}
+nav{align-items:center}
+.homepaw{display:block;width:3rem;transition:transform .25s}
+.homepaw svg{display:block;width:100%}
+.homepaw:hover{transform:rotate(-12deg) scale(1.1)}
+.all,.hd,.tl{transform-box:view-box}
+.tl{transform-origin:18px 28px}.hd{transform-origin:72px 28px}.all{transform-origin:50px 54px}
+@keyframes tw{50%{transform:rotate(-30deg)}}
+@keyframes sn{0%,60%,100%{transform:rotate(0)}20%{transform:rotate(18deg)}40%{transform:rotate(6deg)}}
+@keyframes hp{0%,65%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}}
+@keyframes pn{0%,60%,100%{transform:scale(1)}30%{transform:scale(1.1,.78)}}
+@keyframes bw{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+#catbtn .tl{animation:tw 1.2s ease-in-out infinite}
+.runner.act-tail .tl{animation:tw 1s ease-in-out infinite}
+.runner.act-sniff .hd{animation:sn 2.2s ease-in-out infinite}
+.runner.act-hop .all{animation:hp 1.4s ease-out infinite}
+.runner.act-pounce .all{animation:pn 1.6s ease-in-out infinite}
+.runner.act-bow .all{animation:bw 1.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.homepaw{transition:none}#catbtn .tl,.runner .tl,.runner .hd,.runner .all{animation:none!important}}
+.runner svg{overflow:visible}
+.tech{display:none}
+.runner.act-typing .tk,.runner.act-mouse .ms{display:block}
+.typed{stroke-dasharray:1;stroke-dashoffset:1}
+.runner.act-typing .typed{animation:ty 2.4s steps(14) infinite}
+@keyframes ty{0%{stroke-dashoffset:1}70%,100%{stroke-dashoffset:0}}
+.runner.act-typing .hd{animation:sn .5s ease-in-out infinite}
+@keyframes sn2{50%{transform:rotate(7deg)}}
+.runner.act-typing .hd{animation-name:sn2}
+.runner.act-mouse .mouse{animation:ms 1.6s ease-in-out infinite}
+@keyframes ms{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+.runner.act-mouse .all{animation:pn 1.6s ease-in-out infinite}
+@keyframes dashr2{from{left:calc(100% + 1.5rem)}to{left:1.6rem}}
+.runner.rev.go{animation-name:dashr2}
+.homepaw.home{position:absolute;right:1.5rem;top:5.5rem;width:5rem}
+.js [data-cat].seen>.homepaw.home:hover{transform:rotate(-12deg) scale(1.1)}
+@media(max-width:700px){.homepaw.home{position:static;margin-top:1.5rem}}
+@media(prefers-reduced-motion:reduce){.runner .typed,.runner .mouse{animation:none!important}}
+footer.wrap{padding-left:0;padding-right:0;max-width:61rem;width:calc(100% - 3rem)}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body id="top">
 <div class="bar"><nav class="wrap" aria-label="Main">
 <a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
 </nav></div>
-<header><div class="wrap">
+<header><div class="wrap hero"><div class="intro">
 <h1>Haroon Jemal</h1>
 <p class="lead">I investigate security alerts, contain incidents and help people get back to work. Networking and IT Security graduate.</p>
 <div class="actions"><a href="mailto:haroonjemalwork@gmail.com">Email me</a><a href="https://www.linkedin.com/in/haroon-jemal/">LinkedIn</a><a href="https://github.com/HaroonJ38">GitHub</a><a href="Haroon_Jemal_Resume.pdf" download>Download resume</a></div>
-</div></header>
+</div><figure class="cat" aria-label="A black and white cat at a laptop saying: scroll down to look at something cool">
+<div class="bubble">scroll down to look at something cool</div>
+<svg viewBox="0 0 320 250" role="img" aria-hidden="true">
+<path class="tail" d="M262 205c40-10 48-60 20-78" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+<path class="tail" d="M262 205c40-10 48-60 20-78" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round"/>
+<polygon points="118,52 112,6 152,34" fill="#fff"/><polygon points="202,52 208,6 168,34" fill="#fff"/>
+<polygon points="122,44 120,20 140,36" fill="#000"/>
+<circle cx="160" cy="80" r="46" fill="#fff"/>
+<path d="M160 34a46 46 0 0 1 46 46c0 4-1 8-2 11-14-4-30-12-44-57z" fill="#000"/>
+<g class="eyes"><ellipse cx="143" cy="80" rx="6" ry="8" fill="#000"/><ellipse cx="177" cy="80" rx="6" ry="8" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="177" cy="80" r="3.5" fill="#000"/></g>
+<polygon points="155,94 165,94 160,101" fill="#000"/>
+<path d="M160 101v5m-9 1c4 4 14 4 18 0" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+<path d="M130 98l-28-4m28 9l-26 6m96-11l28-4m-28 9l26 6" stroke="#000" stroke-width="1.5"/>
+<rect x="55" y="118" width="210" height="104" rx="10" fill="#000" stroke="#fff" stroke-width="4"/>
+<g fill="#fff" font-family="monospace" font-size="11"><text x="70" y="146">01101000 01101001 01110010</text><text x="70" y="164" >01100101 00100000</text><text x="70" y="182" >01101101 01100101</text><rect class="cur" x="70" y="192" width="8" height="12"/></g>
+<rect x="30" y="222" width="260" height="14" rx="7" fill="#fff"/>
+<ellipse cx="118" cy="122" rx="17" ry="10" fill="#fff" stroke="#000" stroke-width="2"/><ellipse cx="202" cy="122" rx="17" ry="10" fill="#fff" stroke="#000" stroke-width="2"/>
+</svg></figure></div></header>
 <div class="ticker" aria-hidden="true"><div><span>Azure Sentinel</span><span>KQL</span><span>Microsoft Defender</span><span>Entra ID</span><span>Intune</span><span>SCCM</span><span>PowerShell</span><span>Nessus</span><span>Active Directory</span><span>Azure Sentinel</span><span>KQL</span><span>Microsoft Defender</span><span>Entra ID</span><span>Intune</span><span>SCCM</span><span>PowerShell</span><span>Nessus</span><span>Active Directory</span></div></div>
 <main class="wrap">
 <section id="experience">
 <h2>Experience</h2>
-<div>
-<article>
-<h3>Cyber Security Intern, Region of Durham</h3>
-<p class="when">July to December 2025, Whitby</p>
-<details open><summary>Detection and response</summary><ul>
-<li>Monitored alerts in Azure Sentinel and Microsoft Defender, writing KQL queries that cut average investigation time by 25%.</li>
+<div class="roles">
+<article class="role">
+<div class="top"><div><h3>Cyber Security Intern</h3><p class="org">Region of Durham</p></div><p class="date">Jul – Dec 2025</p></div>
+<ul>
+<li>Cut average investigation time by <b>25%</b> by writing KQL queries in Azure Sentinel and Microsoft Defender.</li>
 <li>Contained phishing and endpoint incidents by isolating devices, blocking malicious IP addresses and quarantining email.</li>
 <li>Analyzed Entra ID and Conditional Access logs for indicators of compromise.</li>
-</ul></details>
-<details><summary>Risk and data protection</summary><ul>
-<li>Tracked vulnerability remediation with Nessus and Tenable.</li>
-<li>Supported Microsoft 365 DLP policies and ISO/IEC 27001 audit readiness.</li>
-<li>Conducted business impact analysis of security threats.</li>
-<li>Managed web filtering allowlists and blocklists.</li>
-</ul></details>
-<details><summary>Awareness and procedures</summary><ul>
-<li>Gave security awareness guidance on threats and how to mitigate them.</li>
+<li>Tracked vulnerability remediation with Nessus and Tenable, and managed web filtering allowlists and blocklists.</li>
+<li>Supported Microsoft 365 DLP policies and <b>ISO/IEC 27001</b> audit readiness.</li>
+<li>Conducted business impact analysis of security threats and gave security awareness guidance.</li>
 <li>Rewrote cybersecurity SOPs to improve accuracy and usability.</li>
-</ul></details>
+</ul>
 </article>
-<article>
-<h3>IT Support Intern, Region of Durham</h3>
-<p class="when">January to December 2025, Whitby</p>
+<article class="role">
+<div class="top"><div><h3>IT Support Intern</h3><p class="org">Region of Durham</p></div><p class="date">Jan – Dec 2025</p></div>
 <ul>
-<li>Provided Level 1 support, resolving 200+ tickets while meeting SLA targets.</li>
-<li>Deployed 300+ workstations and laptops using PXE, SCCM and PowerShell.</li>
+<li>Resolved <b>200+</b> tickets as Level 1 support while meeting SLA targets.</li>
+<li>Deployed <b>300+</b> workstations and laptops using PXE, SCCM and PowerShell.</li>
 <li>Worked with pilot users on the organization-wide Windows 11 rollout.</li>
-<li>Maintained an inventory of 4,000+ devices and wrote or updated 30+ knowledge base articles.</li>
+<li>Maintained an inventory of <b>4,000+</b> devices and wrote or updated <b>30+</b> knowledge base articles.</li>
 </ul>
 </article>
 </div>
 </section>
 <section id="skills">
-<h2>Skills</h2>
+<figure class="mouth" id="face" aria-hidden="true"><svg viewBox="0 0 200 170"><polygon class="i" points="40,52 34,6 84,34"/><polygon class="i" points="160,52 166,6 116,34"/><polygon class="b" points="46,44 43,20 66,36"/><polygon class="b" points="154,44 157,20 134,36"/><ellipse class="i" cx="100" cy="90" rx="70" ry="62"/><circle class="b" cx="72" cy="78" r="10"/><circle class="b" cx="128" cy="78" r="10"/><circle class="i" cx="72" cy="80" r="4"/><circle class="i" cx="128" cy="80" r="4"/><polygon class="b" points="92,98 108,98 100,108"/><g class="jaw"><ellipse class="b" cx="100" cy="128" rx="34" ry="26"/><polygon class="i" points="78,106 88,108 83,122"/><polygon class="i" points="112,108 122,106 117,122"/><ellipse class="i" cx="100" cy="146" rx="16" ry="8"/></g></svg></figure>
+<div class="reveal" id="reveal"><h2>Skills</h2>
 <dl>
 <dt>Security</dt><dd><span>Azure Sentinel (KQL)</span><span>Microsoft Defender</span><span>Microsoft 365 DLP</span><span>Incident response</span><span>Conditional Access</span><span>Nessus</span><span>Tenable</span></dd>
 <dt>Endpoint and identity</dt><dd><span>Windows 10/11</span><span>macOS</span><span>Microsoft 365</span><span>Active Directory</span><span>Entra ID</span><span>Intune</span><span>SCCM</span><span>PowerShell</span></dd>
@@ -136,10 +305,12 @@ footer h2{font-size:clamp(2.5rem,8vw,5rem);margin-bottom:1rem}
 <dt>Programming and web</dt><dd><span>Python</span><span>JavaScript</span><span>SQL</span><span>HTML</span><span>CSS</span><span>C#</span><span>C++</span></dd>
 <dt>Support tools</dt><dd><span>ServiceNow</span><span>TDX</span></dd>
 </dl>
+</div>
 </section>
 <section id="projects">
 <h2>Projects</h2>
-<div>
+<div class="track" id="track"><div class="walker"><div class="bubble2" id="bub">click me</div><button type="button" id="catbtn" aria-label="Click the cat to open the projects"><svg viewBox="0 0 100 60"><g class="all"><g class="legs"><path class="s l1" d="M30 36v18M40 36v18M60 36v18M70 36v18" fill="none" stroke-width="5" stroke-linecap="round"/></g><path class="s tl" d="M18 28c-12-4-14-18-4-22" fill="none" stroke-width="5" stroke-linecap="round"/><ellipse class="i" cx="48" cy="30" rx="28" ry="12"/><g class="hd"><circle class="i" cx="80" cy="20" r="11"/><polygon class="i" points="72,13 72,0 80,10"/><polygon class="i" points="82,10 90,0 90,15"/><circle class="b" cx="84" cy="19" r="2.2"/></g></g><g class="tech tk"><path class="s" d="M92 53h24" stroke-width="3" stroke-linecap="round"/><rect class="s" x="95" y="36" width="18" height="15" rx="2" fill="none" stroke-width="2.5"/><path class="s typed" d="M98 41h9M98 46h12" stroke-width="2" stroke-linecap="round" pathLength="1"/></g><g class="tech ms"><g class="mouse"><ellipse class="i" cx="104" cy="49" rx="6" ry="4.5"/><path class="s" d="M98 49c-8 2-10 6-14 4" fill="none" stroke-width="1.5"/></g></g></svg></button></div></div>
+<div class="panel" id="panel"><div class="inner"><div class="cards">
 <article>
 <h3>Enterprise network case study (CCNP)</h3>
 <p>Designed and troubleshot a scenario-based network with IPv4 and IPv6 addressing, EIGRP, OSPF, eBGP and security controls.</p>
@@ -154,15 +325,26 @@ footer h2{font-size:clamp(2.5rem,8vw,5rem);margin-bottom:1rem}
 <p>A web store built with HTML, CSS, JavaScript, MongoDB and Azure web services.</p>
 <a href="https://github.com/HaroonJ38/MedicareFinal">View the medical store code</a>
 </article>
-</div>
+</div></div></div>
+<svg class="sleeper" id="sleeper" viewBox="0 0 100 50" aria-hidden="true"><ellipse class="i" cx="48" cy="34" rx="38" ry="14"/><circle class="i" cx="82" cy="34" r="11"/><polygon class="i" points="74,28 74,15 83,25"/><polygon class="i" points="84,24 92,15 91,30"/><path class="s" d="M10 38c-8 6 4 12 14 8" fill="none" stroke-width="5" stroke-linecap="round"/><path class="s" d="M82 35q3 2 6 0" fill="none" stroke="var(--bg)" stroke-width="1.5"/><text class="z" x="86" y="14">z</text><text class="z z2" x="92" y="8">z</text></svg>
 </section>
 <section id="education">
 <h2>Education</h2>
 <div>
 <h3>Bachelor of Information Technology, Networking and IT Security</h3>
 <p class="when">Ontario Tech University, 2021 to 2026</p>
-<p>President’s Honours List (2021), Dean’s Honours List (2024), Lenovo (Canada) Inc. Access Award.</p>
-<p>Member of NetSoc. Participated in four hackathons and attended technical workshops and industry talks.</p>
+<p><b>Honours and awards</b></p>
+<ul>
+<li>President’s Honours List (2021)</li>
+<li>Dean’s Honours List (2024)</li>
+<li>Lenovo (Canada) Inc. Access Award</li>
+</ul>
+<p><b>Activities</b></p>
+<ul>
+<li><b>NetSoc:</b> the Networking and IT Security Student Association at Ontario Tech. General member from 2021 to 2026.</li>
+<li><b>Hackathons:</b> timed team events where participants build or solve technical challenges. Took part in four.</li>
+<li><b>Workshops and industry talks:</b> hands-on technical sessions and talks with CISOs and senior security leaders.</li>
+</ul>
 </div>
 </section>
 <section id="certifications">
@@ -178,12 +360,59 @@ footer h2{font-size:clamp(2.5rem,8vw,5rem);margin-bottom:1rem}
 <footer class="wrap" id="contact">
 <h2>Let’s talk.</h2>
 <p>I’m looking for security and IT support roles. <a href="mailto:haroonjemalwork@gmail.com">haroonjemalwork@gmail.com</a></p>
+<a class="homepaw home" href="#top" aria-label="Home: back to the top of the page"><svg viewBox="0 0 100 92" aria-hidden="true"><g class="i"><ellipse cx="16" cy="40" rx="11" ry="14" transform="rotate(-25 16 40)"/><ellipse cx="38" cy="19" rx="11" ry="15" transform="rotate(-8 38 19)"/><ellipse cx="62" cy="19" rx="11" ry="15" transform="rotate(8 62 19)"/><ellipse cx="84" cy="40" rx="11" ry="14" transform="rotate(25 84 40)"/><ellipse cx="50" cy="64" rx="38" ry="26"/></g><text x="50" y="70" text-anchor="middle" font-size="21" font-weight="800" font-family="Manrope,system-ui,sans-serif" fill="var(--bg)">Home</text></svg></a>
 <p class="when">Ajax, Ontario</p>
 </footer>
 <script>
 const hero=document.querySelector('header');
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--x',e.clientX-r.left+'px');hero.style.setProperty('--y',e.clientY-r.top+'px')});
 </script>
+<script>
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var pool='0101010101{}<>/\\#$%&*;:?=',roles=[].slice.call(document.querySelectorAll('.role')),data=[];
+function init(){roles.forEach(function(r){
+var sr=document.createElement('div');sr.className='sr';sr.textContent=r.textContent.replace(/\s+/g,' ').trim();
+r.style.minHeight=r.offsetHeight+'px';
+var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),n,list=[];
+while(n=w.nextNode()){if(n.nodeValue.trim()){var t=n.nodeValue,th=[];for(var i=0;i<t.length;i++)th.push(Math.random()*.9);list.push({n:n,t:t,th:th})}}
+r.insertBefore(sr,r.firstChild);
+[].slice.call(r.children).forEach(function(c){if(c!==sr)c.setAttribute('aria-hidden','true')});
+data.push({r:r,list:list,done:false});});
+tick();}
+function draw(d,p){d.list.forEach(function(x){var s='';
+for(var i=0;i<x.t.length;i++){var c=x.t[i];s+=(/\s/.test(c)||p>x.th[i])?c:pool[Math.floor(Math.random()*pool.length)]}
+x.n.nodeValue=s})}
+function tick(){var vh=innerHeight;data.forEach(function(d){if(d.done)return;
+var p=Math.max(0,Math.min(1,(vh*.8-d.r.getBoundingClientRect().top)/(vh*.6)));
+if(p>=1){d.done=true;draw(d,1);d.r.style.minHeight=''}else draw(d,p)})}
+init();
+addEventListener('scroll',tick,{passive:true});
+setInterval(tick,90);
+})();
+</script>
+<script>
+(function(){
+var sk=document.getElementById('skills'),face=document.getElementById('face'),rev=document.getElementById('reveal'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function open(){sk.classList.add('played')}
+if(still||!('IntersectionObserver' in window))open();else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();open()}},{threshold:.6});io.observe(face)}
+var t=document.getElementById('track'),btn=document.getElementById('catbtn'),w=t.querySelector('.walker');
+function go(){if(t.classList.contains('stop'))return;t.classList.add('stop');document.getElementById('bub').textContent='MAU';
+setTimeout(function(){document.getElementById('panel').classList.add('open');document.getElementById('projects').classList.add('opened');w.classList.add('go');
+setTimeout(function(){w.style.display='none';document.getElementById('sleeper').classList.add('show')},2400)},900)}
+btn.addEventListener('click',go);
+})();
+</script>
+<script>
+(function(){
+var root=document.documentElement,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('pointermove',function(e){root.style.setProperty('--mx',e.clientX+'px');root.style.setProperty('--my',e.clientY+'px')},{passive:true});
+var src=document.querySelector('#catbtn svg'),io=null;
+if('IntersectionObserver' in window&&!still)io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');if(e.target._r){e.target._r.classList.add('go');(function(r){setTimeout(function(){r.classList.add('act-'+r._a)},2700)})(e.target._r)}io.unobserve(e.target)}})},{rootMargin:'0px 0px -25% 0px'});
+var ai=0;['experience','skills','projects','education','certifications','contact'].forEach(function(id,i){var s=document.getElementById(id);if(!s)return;var low=(id==='skills'||id==='projects');if(!low)s.setAttribute('data-cat','');
+if(!io||!src){if(!low)s.classList.add('seen');return}
+if(id==='education'){io.observe(s);return}var host=low?s.previousElementSibling:s,r=document.createElement('div');r.className='runner'+(low?' low':'')+(i%2?' rev':'');var sv=src.cloneNode(true);sv.setAttribute('aria-hidden','true');r.appendChild(sv);host.appendChild(r);s._r=r;r._a=['tail','typing','hop','mouse','bow'][ai++%5];io.observe(s)});
+})();
+</script>
 </body>
 </html>
- 
