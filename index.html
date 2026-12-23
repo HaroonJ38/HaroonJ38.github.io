@@ -91,7 +91,7 @@ article.role,#experience article.role:first-child{background:var(--ink);color:va
 .role .date{margin:0;white-space:nowrap;border:1px solid currentColor;border-radius:999px;padding:.25rem .9rem;font-size:.85rem;font-weight:600}
 .role ul{list-style:none;padding:0;position:relative}
 .role li{padding-left:1.4rem;position:relative;margin-bottom:.75rem}
-.role li::before{content:"";position:absolute;left:0;top:.7em;width:.7rem;height:2px;background:currentColor}
+.role li::before{content:"";position:absolute;left:.2rem;top:.65em;width:.45rem;height:.45rem;border-radius:50%;background:currentColor}
 .role b{font-weight:800;border-bottom:2px solid currentColor}
 @media(max-width:800px){.roles{grid-template-columns:minmax(0,1fr)}.role .top{flex-direction:column}}
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2rem;align-items:center}
@@ -296,6 +296,8 @@ footer.wrap{padding-left:0;padding-right:0;max-width:61rem;width:calc(100% - 3re
 .role:nth-child(2).pulled .pawcover{animation-delay:.9s}
 @keyframes pullback{0%{transform:translateX(0)}18%{transform:translateX(22px)}100%{transform:translateX(-118%)}}
 @media(prefers-reduced-motion:reduce){.js .pawcover{display:none}}
+#experience article.role{padding:2.25rem;border:1px solid #3a3a3a;border-radius:6px;margin-top:0}
+.roles{grid-template-columns:minmax(0,1fr)}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -333,22 +335,26 @@ footer.wrap{padding-left:0;padding-right:0;max-width:61rem;width:calc(100% - 3re
 <article class="role">
 <div class="top"><div><h3>Cyber Security Intern</h3><p class="org">Region of Durham</p></div><p class="date">Jul – Dec 2025</p></div>
 <ul>
-<li>Cut average investigation time by <b>25%</b> by writing KQL queries in Azure Sentinel and Microsoft Defender.</li>
-<li>Contained phishing and endpoint incidents by isolating devices, blocking malicious IP addresses and quarantining email.</li>
-<li>Analyzed Entra ID and Conditional Access logs for indicators of compromise.</li>
-<li>Tracked vulnerability remediation with Nessus and Tenable, and managed web filtering allowlists and blocklists.</li>
-<li>Supported Microsoft 365 DLP policies and <b>ISO/IEC 27001</b> audit readiness.</li>
-<li>Conducted business impact analysis of security threats and gave security awareness guidance.</li>
-<li>Rewrote cybersecurity SOPs to improve accuracy and usability.</li>
+<li>Monitored, triaged and investigated security alerts using Microsoft Defender XDR and Azure Sentinel, developing KQL queries that reduced average investigation time.</li>
+<li>Investigated phishing emails using Microsoft Defender by analyzing message headers, suspicious URLs and sender addresses, containing threats through email quarantine, malicious URL filtering and sender blocking.</li>
+<li>Responded to compromised accounts and endpoints by isolating devices, resetting credentials, revoking active sessions and blocking malicious IP addresses.</li>
+<li>Analyzed Microsoft Entra ID sign-in and Conditional Access logs to identify suspicious authentication activity and potential account compromise.</li>
+<li>Provided cybersecurity awareness guidance on phishing prevention, secure authentication and suspicious email reporting, while assisting with introductory CyberArk training on privileged access management.</li>
+<li>Documented security investigations, containment actions and remediation steps while updating cybersecurity standard operating procedures.</li>
 </ul>
 <div class="pawcover" aria-hidden="true"><svg viewBox="0 0 150 130"><ellipse cx="82" cy="65" rx="66" ry="60" fill="#dcdcdc"/><ellipse cx="52" cy="68" rx="34" ry="30" fill="#2b2b2b"/><ellipse cx="102" cy="24" rx="13" ry="17" transform="rotate(-20 102 24)" fill="#2b2b2b"/><ellipse cx="122" cy="52" rx="13" ry="17" transform="rotate(-70 122 52)" fill="#2b2b2b"/><ellipse cx="122" cy="82" rx="13" ry="17" transform="rotate(-110 122 82)" fill="#2b2b2b"/><ellipse cx="102" cy="108" rx="13" ry="17" transform="rotate(-160 102 108)" fill="#2b2b2b"/></svg></div></article>
 <article class="role">
 <div class="top"><div><h3>IT Support Intern</h3><p class="org">Region of Durham</p></div><p class="date">Jan – Dec 2025</p></div>
 <ul>
-<li>Resolved <b>200+</b> tickets as Level 1 support while meeting SLA targets.</li>
-<li>Deployed <b>300+</b> workstations and laptops using PXE, SCCM and PowerShell.</li>
-<li>Worked with pilot users on the organization-wide Windows 11 rollout.</li>
-<li>Maintained an inventory of <b>4,000+</b> devices and wrote or updated <b>30+</b> knowledge base articles.</li>
+<li>Provided remote and in-person Level 1 IT support across <b>200+</b> tickets using ServiceNow and TDX, assisting employees through Microsoft Teams, phone and email with Microsoft 365 applications, Windows devices, user access and software installation issues.</li>
+<li>Troubleshot Microsoft 365 applications, including Teams and Outlook, by diagnosing software installation issues, reinstalling malfunctioning Teams applications, resolving user authentication and sign-in errors, and assisting employees with Outlook connectivity, mailbox access and configuration issues.</li>
+<li>Provisioned, enrolled and managed corporate Windows laptops using Microsoft Intune, configuring devices, deploying required applications, troubleshooting enrollment issues and ensuring devices could access corporate resources.</li>
+<li>Administered user accounts through Active Directory and Microsoft Entra ID (Azure AD), creating accounts for new employees, assigning group memberships and licences, resetting passwords, unlocking accounts and removing access for departing employees.</li>
+<li>Assisted employees with multi-factor authentication (MFA) enrollment by guiding users through authentication method registration, troubleshooting failed authentication attempts and resolving MFA-related account access issues.</li>
+<li>Supported SharePoint Online, OneDrive and Microsoft Teams by uploading and organizing documents, configuring user permissions, managing file-sharing access and troubleshooting file synchronization and collaboration issues.</li>
+<li>Imaged, configured and deployed <b>300+</b> workstations and laptops using PXE, SCCM and PowerShell, performing Windows 11 upgrades, installing required software and preparing devices for employee use.</li>
+<li>Created and maintained <b>30+</b> knowledge base articles, technical guides and troubleshooting procedures, documenting recurring technical issues and providing hands-on training to employees on Microsoft 365 applications and workplace technologies.</li>
+<li>Supported physical IT asset tracking and device replacement initiatives by receiving hardware shipments, recording device IDs, asset tags and assigned employees, labelling equipment and updating inventory spreadsheets to maintain accurate deployment and replacement records.</li>
 </ul>
 <div class="pawcover" aria-hidden="true"><svg viewBox="0 0 150 130"><ellipse cx="82" cy="65" rx="66" ry="60" fill="#dcdcdc"/><ellipse cx="52" cy="68" rx="34" ry="30" fill="#2b2b2b"/><ellipse cx="102" cy="24" rx="13" ry="17" transform="rotate(-20 102 24)" fill="#2b2b2b"/><ellipse cx="122" cy="52" rx="13" ry="17" transform="rotate(-70 122 52)" fill="#2b2b2b"/><ellipse cx="122" cy="82" rx="13" ry="17" transform="rotate(-110 122 82)" fill="#2b2b2b"/><ellipse cx="102" cy="108" rx="13" ry="17" transform="rotate(-160 102 108)" fill="#2b2b2b"/></svg></div></article>
 </div>
