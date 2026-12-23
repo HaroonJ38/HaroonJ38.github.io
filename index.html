@@ -127,14 +127,14 @@ article.role,#experience article.role:first-child{background:#000;color:#fff;bor
 .walker button{all:unset;cursor:pointer;display:block;width:100%}
 .walker svg{display:block;width:100%;}
 .track.stop svg{animation-play-state:paused}
- 
+
 @keyframes walk{0%{left:0}49%{left:calc(100% - 6rem)}50%{left:calc(100% - 6rem)}99%{left:0}100%{left:0}}
 @keyframes face{0%{transform:scaleX(1)}49.5%{transform:scaleX(-1)}99.5%{transform:scaleX(1)}}
 @keyframes step{50%{transform:translateY(-2px)}}
 .walker button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .bubble2{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;padding:.3rem .9rem;border-radius:12px;margin-bottom:.4rem;white-space:nowrap;animation:bob2 2s ease-in-out infinite}
 @keyframes bob2{50%{margin-bottom:.7rem}}
- 
+
 .hint{margin:0}
 .js #projects:not(.opened){min-height:13rem;padding:0}
 .js #projects:not(.opened) h2{display:none}
@@ -287,6 +287,15 @@ footer.wrap{padding-left:0;padding-right:0;max-width:61rem;width:calc(100% - 3re
 .js #education{transition:padding-top 1s ease .3s}
 .js #education.opened{padding-top:4.5rem}
 @media(prefers-reduced-motion:reduce){.js #education{transition:none}}
+.pawcover{display:none}
+.js .pawcover{display:block;position:absolute;inset:0;z-index:5;pointer-events:none;background:#dcdcdc}
+.pawcover svg{position:absolute;right:-1px;top:50%;height:min(11rem,100%);width:auto;transform:translateY(-50%)}
+.pawcover::before{content:"";position:absolute;left:0;right:6rem;top:0;bottom:0;background:#dcdcdc}
+.js .pawcover{background:linear-gradient(90deg,#dcdcdc 0,#dcdcdc calc(100% - 7rem),transparent calc(100% - 7rem))}
+.js .role.pulled .pawcover{animation:pullback 2.5s cubic-bezier(.55,0,.25,1) .4s both}
+.role:nth-child(2).pulled .pawcover{animation-delay:.9s}
+@keyframes pullback{0%{transform:translateX(0)}18%{transform:translateX(22px)}100%{transform:translateX(-118%)}}
+@media(prefers-reduced-motion:reduce){.js .pawcover{display:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -332,7 +341,7 @@ footer.wrap{padding-left:0;padding-right:0;max-width:61rem;width:calc(100% - 3re
 <li>Conducted business impact analysis of security threats and gave security awareness guidance.</li>
 <li>Rewrote cybersecurity SOPs to improve accuracy and usability.</li>
 </ul>
-</article>
+<div class="pawcover" aria-hidden="true"><svg viewBox="0 0 150 130"><ellipse cx="82" cy="65" rx="66" ry="60" fill="#dcdcdc"/><ellipse cx="52" cy="68" rx="34" ry="30" fill="#2b2b2b"/><ellipse cx="102" cy="24" rx="13" ry="17" transform="rotate(-20 102 24)" fill="#2b2b2b"/><ellipse cx="122" cy="52" rx="13" ry="17" transform="rotate(-70 122 52)" fill="#2b2b2b"/><ellipse cx="122" cy="82" rx="13" ry="17" transform="rotate(-110 122 82)" fill="#2b2b2b"/><ellipse cx="102" cy="108" rx="13" ry="17" transform="rotate(-160 102 108)" fill="#2b2b2b"/></svg></div></article>
 <article class="role">
 <div class="top"><div><h3>IT Support Intern</h3><p class="org">Region of Durham</p></div><p class="date">Jan – Dec 2025</p></div>
 <ul>
@@ -341,7 +350,7 @@ footer.wrap{padding-left:0;padding-right:0;max-width:61rem;width:calc(100% - 3re
 <li>Worked with pilot users on the organization-wide Windows 11 rollout.</li>
 <li>Maintained an inventory of <b>4,000+</b> devices and wrote or updated <b>30+</b> knowledge base articles.</li>
 </ul>
-</article>
+<div class="pawcover" aria-hidden="true"><svg viewBox="0 0 150 130"><ellipse cx="82" cy="65" rx="66" ry="60" fill="#dcdcdc"/><ellipse cx="52" cy="68" rx="34" ry="30" fill="#2b2b2b"/><ellipse cx="102" cy="24" rx="13" ry="17" transform="rotate(-20 102 24)" fill="#2b2b2b"/><ellipse cx="122" cy="52" rx="13" ry="17" transform="rotate(-70 122 52)" fill="#2b2b2b"/><ellipse cx="122" cy="82" rx="13" ry="17" transform="rotate(-110 122 82)" fill="#2b2b2b"/><ellipse cx="102" cy="108" rx="13" ry="17" transform="rotate(-160 102 108)" fill="#2b2b2b"/></svg></div></article>
 </div>
 </section>
 <section id="skills">
@@ -420,30 +429,6 @@ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();her
 </script>
 <script>
 (function(){
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var pool='0101010101{}<>/\\#$%&*;:?=',roles=[].slice.call(document.querySelectorAll('.role')),data=[];
-function init(){roles.forEach(function(r){
-var sr=document.createElement('div');sr.className='sr';sr.textContent=r.textContent.replace(/\s+/g,' ').trim();
-r.style.minHeight=r.offsetHeight+'px';
-var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),n,list=[];
-while(n=w.nextNode()){if(n.nodeValue.trim()){var t=n.nodeValue,th=[];for(var i=0;i<t.length;i++)th.push(Math.random()*.9);list.push({n:n,t:t,th:th})}}
-r.insertBefore(sr,r.firstChild);
-[].slice.call(r.children).forEach(function(c){if(c!==sr)c.setAttribute('aria-hidden','true')});
-data.push({r:r,list:list,done:false});});
-tick();}
-function draw(d,p){d.list.forEach(function(x){var s='';
-for(var i=0;i<x.t.length;i++){var c=x.t[i];s+=(/\s/.test(c)||p>x.th[i])?c:pool[Math.floor(Math.random()*pool.length)]}
-x.n.nodeValue=s})}
-function tick(){var vh=innerHeight;data.forEach(function(d){if(d.done)return;
-var p=Math.max(0,Math.min(1,(vh*.8-d.r.getBoundingClientRect().top)/(vh*.6)));
-if(p>=1){d.done=true;draw(d,1);d.r.style.minHeight=''}else draw(d,p)})}
-init();
-addEventListener('scroll',tick,{passive:true});
-setInterval(tick,90);
-})();
-</script>
-<script>
-(function(){
 var sk=document.getElementById('skills'),face=document.getElementById('face'),rev=document.getElementById('reveal'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function open(){sk.classList.add('played')}
 if(still||!('IntersectionObserver' in window))open();else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();open()}},{threshold:.6});io.observe(face)}
@@ -482,6 +467,13 @@ var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(still||!('IntersectionObserver' in window))window.stampSeq(true);else{var th=sec.offsetHeight>innerHeight*.95?.6:.98;var o2=new IntersectionObserver(function(e){if(e[0].isIntersecting){o2.disconnect();setTimeout(window.stampSeq,500)}},{threshold:th});o2.observe(sec)}
 })();
 </script>
+<script>
+(function(){
+var rs=[].slice.call(document.querySelectorAll('.role'));
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){rs.forEach(function(r){r.classList.add('pulled')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('pulled');io.unobserve(e.target)}})},{rootMargin:'0px 0px -15% 0px',threshold:.2});
+rs.forEach(function(r){io.observe(r)});
+})();
+</script>
 </body>
 </html>
- 
